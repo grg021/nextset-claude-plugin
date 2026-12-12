@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nextset": {
+      "type": "http",
+      "url": "https://www.gonextset.com/mcp"
+    }
+  }
+}

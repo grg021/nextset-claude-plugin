@@ -1,0 +1,25 @@
+{
+  "name": "nextset",
+  "displayName": "Nextset: Gym & Strength Workout Tracker",
+  "version": "1.1.0",
+  "description": "Workout tracker and gym log for iPhone and Android that Claude can edit. Ask Claude to fit today into 30 minutes or plan around a match; Nextset runs it with timers and logs every set.",
+  "author": {
+    "name": "Nextset",
+    "email": "hello@gonextset.com",
+    "url": "https://www.gonextset.com"
+  },
+  "homepage": "https://www.gonextset.com/claude",
+  "keywords": [
+    "workout tracker",
+    "gym log",
+    "strength training",
+    "workout",
+    "gym",
+    "lifting",
+    "fitness",
+    "training plan"
+  ],
+  "privacyPolicyUrl": "https://www.gonextset.com/privacy",
+  "icon": ".claude-plugin/icon.png",
+  "license": "MIT"
+}
