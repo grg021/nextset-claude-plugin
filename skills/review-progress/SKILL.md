@@ -38,9 +38,9 @@ Go down this list; the first match is the verdict. "Sessions" means sessions of 
 
 **Matches don't change the verdict.** A match in the 2 days after the next session, or one played the day before it, is a reason to lighten lower-body and sport-loaded work for that one session (the plan-today skill), not to hold back a step the athlete earned. Falling reps the day after a match are sport fatigue: don't count them as a missed target or a stall.
 
-If `program.trackPain` is false there are no pain levels: go by notes, skips and abandoned sessions, and treat an area as quiet when nothing in them points to it.
+If the program doesn't track pain (`trackPain` is false) there are no pain levels: go by notes, skips and abandoned sessions, and treat an area as quiet when nothing in them points to it.
 
-Always say what changes in the verdict itself: "Progress (+1 rep: 3×9 @ 24 kg)", "Progress (+2.5 kg: 3×6 @ 26.5 kg)", "Calibrate (try 22 kg)", "Ease off (gap: 3×8 @ 20 kg)", "Adjust (stall: 4×6 instead of 3×8)". Hold means the identical prescription. A set 3 or more short that isn't set 1 or the last set falls under step 8.
+Always say what changes in the verdict itself: "Progress (+1 rep: 3×9 at 24 kg)", "Progress (+2.5 kg: 3×6 at 26.5 kg)", "Calibrate (try 22 kg)", "Ease off (gap: 3×8 at 20 kg)", "Adjust (stall: 4×6 instead of 3×8)". Hold means the identical prescription. A set 3 or more short that isn't set 1 or the last set falls under step 8.
 
 Pain is logged per body area at Finish, not per exercise. Apply it only to exercises that load that area: a sore knee holds the split squat, not the bench press. When two or more exercises load the area and the note doesn't say which one bothered it, hold them all and ask.
 
@@ -53,13 +53,13 @@ Pain is logged per body area at Finish, not per exercise. Apply it only to exerc
 - **Weight steps.** All tool weights are kg. Barbell: 2.5 kg (5 lb). Dumbbells and machines: the next weight the athlete has. If that step is more than about 10% (6 to 8 kg dumbbells is 33%), add reps or a set first. In lb, write the exact kg of the lb weight (lb × 0.45359237, unrounded).
 - **Timed holds:** add 5–10 seconds per set up to about 45–60 seconds, then a harder version or added load.
 - **Bodyweight and sets of more than 12 reps:** there's no estimated 1RM, so judge by total reps across the sets.
-- **Ladders:** trust the clean count in `get_athlete_context`; don't recount it from `get_logs`, which only covers 31 days a call. Suggest moving up once `cleanCount` reaches `cleanNeeded` (a guide, not a gate) and the area is quiet. `set_ladder_level` moves one level at a time. A level the athlete moved themselves (`lastChange.by` athlete) is their choice; ask before moving it back.
+- **Ladders:** trust the clean count in `get_athlete_context`; don't recount it from `get_logs`, which only covers 31 days a call. Suggest moving up once `cleanCount` reaches `cleanNeeded` (a guide, not a gate) and the area is quiet. `set_ladder_level` moves one level at a time. A level the athlete moved themselves (its `lastChange` has `by` set to athlete) is their choice; ask before moving it back.
 - **The athlete's own doses.** Items with `doseBy: athlete` are theirs. You can suggest a step, but only change them if they ask.
 
 ## Writing changes
 
 - A change that should last (an earned step, a stall change, an ease-off for load, an ease-off for pain that keeps coming back) goes in the program with `set_program_day` or `set_ladder_level`. That changes every future week, so write it only after the user says yes.
-- `set_program_day` rewrites the whole day. Read the day first with `get_today` on a coming date that plays it from the program: not a date with a coach session already written, and not one the athlete has tweaked (`tweak`) or made their own (`owned`). For a tweaked item, use `tweak.planned`, not `prescription`, which is only that day's dose. Send the day back with only the one item changed, and leave athlete-dosed and laddered items as they are (a laddered item has no prescription of its own). Changing an athlete-dosed item clears its `doseBy` mark.
+- `set_program_day` rewrites the whole day. Read the day first with `get_today` on a coming date that plays it from the program: not a date with a coach session already written, and not one the athlete has tweaked (`tweak`) or made their own (`owned`). For a tweaked item, use the `planned` dose inside its `tweak`, not `prescription`, which is only that day's dose. Send the day back with only the one item changed, and leave athlete-dosed and laddered items as they are (a laddered item has no prescription of its own). Changing an athlete-dosed item clears its `doseBy` mark.
 - A change for one day (a gap, a match nearby, a bad night, trying one pain change) goes in that day's session with the plan-today skill. Don't put a one-day change in the program.
 - Tell the user what you wrote, in a line.
 
