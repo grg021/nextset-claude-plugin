@@ -1,8 +1,8 @@
 {
   "name": "nextset",
   "displayName": "Nextset: Gym & Strength Workout Tracker",
-  "version": "1.3.0",
-  "description": "Workout tracker and gym log for iPhone and Android that Claude can edit. Ask Claude to fit today into 30 minutes or plan around a match; Nextset runs it with timers and logs every set.",
+  "version": "1.4.0",
+  "description": "Workout tracker and gym log for iPhone and Android that Claude can edit. Ask Claude to fit today into 30 minutes or plan around a match; Nextset runs it with timers and logs every set. Share sleep, resting heart rate and HRV from Apple Health and Claude can plan today's session around how you recovered.",
   "author": {
     "name": "Nextset",
     "email": "hello@gonextset.com",
@@ -17,7 +17,13 @@
     "gym",
     "lifting",
     "fitness",
-    "training plan"
+    "training plan",
+    "sleep",
+    "HRV",
+    "recovery",
+    "readiness",
+    "Apple Health",
+    "Health Connect"
   ],
   "privacyPolicyUrl": "https://www.gonextset.com/privacy",
   "icon": ".claude-plugin/icon.png",
