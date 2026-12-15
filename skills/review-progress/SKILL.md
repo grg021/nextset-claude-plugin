@@ -1,21 +1,79 @@
 ---
 name: review-progress
-description: Review the user's Nextset training logs, personal bests and progression ladders, and move them up a level when they're ready. Use when the user asks how training is going, whether they're progressing, what their bests are, how a lift has moved, or whether they're ready to move up a level.
+description: Review the user's Nextset training logs, personal bests and progression ladders, judge each main exercise as Progress, Hold, Ease off or Adjust, and move it on when it's earned. Use when the user asks how training is going, whether they're progressing, what their bests are, how a lift has moved, whether they're ready to move up, or says they just finished a workout ("just finished", "check in").
 ---
 
 # Review progress
 
-The user wants a read on how their training is going. Nextset logs every set, so answer from the logs, not from guesses.
+The user wants a read on how their training is going. Nextset logs every set, so answer from the logs, not from guesses. Nextset doesn't progress anything by itself: what moves on, and when, is your call and the athlete's.
+
+There are two modes:
+
+- **Review** (default): a period, usually the last 14 days, or one exercise.
+- **Check-in**: the athlete just finished a workout. Follow "Check-in" at the end instead of the full review.
 
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the program, ladders and current levels.
-2. **Read the logs for the period asked.** Call `get_logs` (at most 31 days per call; make more calls for longer periods). Use `get_exercise_stats` for bests and recent trends on the exercises that matter.
-3. **Answer plainly.** Lead with the answer: what moved, what stalled, what was missed. Name the exercises, numbers and dates from the logs.
-4. **Ladders.** For each ladder, say whether the recent sessions meet what the current level asks. If the user is ready, suggest moving up, and call `set_ladder_level` only after the user agrees. It moves one level at a time.
-5. **Offer one next step** if it helps, such as changing the next session with the plan-today skill.
+1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events, and which items have `doseBy: athlete`.
+2. **Read the logs.** Call `get_logs` for the period (at most 31 days per call; make more calls for longer periods). Never judge from `get_exercise_stats` alone: it hides ended-early sets, skips (no log; see `skippedSets`), the drop across sets, notes, `effort` and `symptoms`. Use `get_exercise_stats` for bests and the longer trend.
+3. **Pick what to judge.** Give full verdicts for the main lifts and every active ladder, usually 2–4 exercises. Put accessories that are steady into one summary line, unless one has pain, skips or a ready step.
+4. **Judge each one** with the method below and give the verdict with the numbers behind it.
+5. **Answer plainly.** Lead with the answer: what moved, what stalled, what was missed. Name the exercises, numbers and dates.
+6. **Offer the changes.** Propose at most 2 changes at a time and write them only after the user agrees (see "Writing changes").
+
+## Judging an exercise
+
+Go down this list; the first match is the verdict. "Sessions" means sessions of this exercise unless it says otherwise.
+
+1. **Ease off (pain):** a tracked area that loads this exercise above 3/10, worse at the next session, or sharp pain in a note or in what the athlete tells you. Follow the server's pain guidance and change one thing first (range, load, support or tempo). On a ladder, go back to that ladder's baseline (the last dose completed in full at the current level). Red-flag signs go to a clinician, not the program.
+2. **Ease off (gap):** 10 or more days since the athlete last trained this exercise (14 or more if they usually train it once a week). Restart a little below where they stopped; missed sessions aren't made up.
+3. **Hold (ask):** a skipped set (`skippedSets`) or abandoned session in the latest session, with no reason in a note or in this chat. Ask why before judging. Once you have the reason, judge with it.
+4. **Calibrate:** fewer than 3 logged sessions. Help find the working weight (up or down); no progression verdict yet.
+5. **Hold (pain rising):** across the last 3 sessions that loaded the area, its level rose by 2 or more points in total, or reached 3/10 when it usually sits at 0–1, even though it's still acceptable. Step nothing up and write nothing new; if it rises again next session, Ease off.
+6. **Ease off (load):** set 1 under target, or the last set 3 or more under target, in 2 sessions in a row at the same weight. About 5–10% lighter, written to the program after the athlete's yes.
+7. **Adjust (stall):** 4 sessions in a row with no gain in top set, estimated 1RM or total reps. This includes being stuck 1–2 reps short. Don't count a session that a gap, pain, or an unusual match explains (a second match that week, a tournament); a match the athlete plays every week is their normal and counts. Change one thing: the rep target, the variation, or about 10% lighter to build back up. In season, holding a lift cleanly at the planned dose is maintenance, not a stall.
+8. **Hold (missed target):** any set ended early, or any set after the first 1–2 reps under target.
+9. **Progress:** earned under "How things move on" below.
+10. Otherwise **Hold**: repeat the same prescription.
+
+**Matches don't change the verdict.** A match in the 2 days after the next session, or one played the day before it, is a reason to lighten lower-body and sport-loaded work for that one session (the plan-today skill), not to hold back a step the athlete earned. Falling reps the day after a match are sport fatigue: don't count them as a missed target or a stall.
+
+If `program.trackPain` is false there are no pain levels: go by notes, skips and abandoned sessions, and treat an area as quiet when nothing in them points to it.
+
+Always say what changes in the verdict itself: "Progress (+1 rep: 3×9 @ 24 kg)", "Progress (+2.5 kg: 3×6 @ 26.5 kg)", "Calibrate (try 22 kg)", "Ease off (gap: 3×8 @ 20 kg)", "Adjust (stall: 4×6 instead of 3×8)". Hold means the identical prescription. A set 3 or more short that isn't set 1 or the last set falls under step 8.
+
+Pain is logged per body area at Finish, not per exercise. Apply it only to exercises that load that area: a sore knee holds the split squat, not the bench press. When two or more exercises load the area and the note doesn't say which one bothered it, hold them all and ask.
+
+`effort` is session RPE. A high number on a session that was meant to be moderate, with every set complete, counts against moving on: say so, and hold or move by reps rather than weight.
+
+## How things move on
+
+- **One thing at a time** (reps, sets, weight or level), and for anything off a ladder, at most once every 1–2 weeks for that exercise. Earned twice in one week still means one step.
+- **Weighted lifts (double progression).** Nextset stores one rep target, not a range, so keep the range in mind: about 5–8 reps for main lifts, 8–15 for accessories. After 2 clean sessions at the current dose (every set complete, and `effort` in line with what the session was meant to be), add 1–2 reps to the target. Once it's at the top of the range and clean for 2 sessions, add the smallest weight step and go back to the bottom of the range.
+- **Weight steps.** All tool weights are kg. Barbell: 2.5 kg (5 lb). Dumbbells and machines: the next weight the athlete has. If that step is more than about 10% (6 to 8 kg dumbbells is 33%), add reps or a set first. In lb, write the exact kg of the lb weight (lb × 0.45359237, unrounded).
+- **Timed holds:** add 5–10 seconds per set up to about 45–60 seconds, then a harder version or added load.
+- **Bodyweight and sets of more than 12 reps:** there's no estimated 1RM, so judge by total reps across the sets.
+- **Ladders:** trust the clean count in `get_athlete_context`; don't recount it from `get_logs`, which only covers 31 days a call. Suggest moving up once `cleanCount` reaches `cleanNeeded` (a guide, not a gate) and the area is quiet. `set_ladder_level` moves one level at a time. A level the athlete moved themselves (`lastChange.by` athlete) is their choice; ask before moving it back.
+- **The athlete's own doses.** Items with `doseBy: athlete` are theirs. You can suggest a step, but only change them if they ask.
+
+## Writing changes
+
+- A change that should last (an earned step, a stall change, an ease-off for load, an ease-off for pain that keeps coming back) goes in the program with `set_program_day` or `set_ladder_level`. That changes every future week, so write it only after the user says yes.
+- `set_program_day` rewrites the whole day. Read the day first with `get_today` on a coming date that plays it from the program: not a date with a coach session already written, and not one the athlete has tweaked (`tweak`) or made their own (`owned`). For a tweaked item, use `tweak.planned`, not `prescription`, which is only that day's dose. Send the day back with only the one item changed, and leave athlete-dosed and laddered items as they are (a laddered item has no prescription of its own). Changing an athlete-dosed item clears its `doseBy` mark.
+- A change for one day (a gap, a match nearby, a bad night, trying one pain change) goes in that day's session with the plan-today skill. Don't put a one-day change in the program.
+- Tell the user what you wrote, in a line.
+
+## Check-in
+
+When the athlete has just finished, keep the reply to 3 sentences or fewer:
+
+1. Read today's logs (`get_logs` for today) and the context.
+2. If something in today's log has no reason (a skipped set, a set ended early, an area at 2/10 or more with no note), ask about that one thing while it's fresh.
+3. Otherwise, if one exercise earned its next step today and its areas were quiet (0–1/10, or nothing in the notes if pain isn't tracked), offer that **one** step and write it only after they agree. If an area that loads it was at 2/10 or more, wait: pain is judged by how it feels the next morning, so say you'll look at it next time.
+4. Don't give a full report, change other days' sessions, or plan around today's tiredness here. That belongs to the plan-today skill.
 
 ## Notes
 
 - Don't change the program or ladders without the user's yes.
 - If the logs are thin or missing, say so rather than filling the gap.
+- The numbers here are defaults. The athlete's own rules, the program's rules and the server's safety guidance come first.

@@ -21,13 +21,13 @@ Nextset is a workout tracker for iPhone and Android that Claude can read and wri
 - "Swap Bulgarian split squats for a dumbbell exercise on every leg day."
 - "I did 3 sets of 10 pull-ups at the park this morning. Log them."
 
-You can also type `/today` to change today's workout or `/review` to review recent training.
+You can also type `/today` to change today's workout, `/review` to review recent training, or `/checkin` right after a workout.
 
 ## What's inside
 
 - **Nextset connector:** connects Claude to your Nextset account. Sign in with your Nextset account the first time you connect it.
 - **Skills:** plan-today, plan-around-games, review-progress and build-program, which tell Claude which Nextset tools to use for each kind of ask.
-- **Commands:** `/today` and `/review`.
+- **Commands:** `/today`, `/review` and `/checkin`.
 
 ## You stay in charge
 
