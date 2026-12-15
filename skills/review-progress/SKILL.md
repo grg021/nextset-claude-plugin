@@ -14,11 +14,11 @@ There are two modes:
 
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events, and which items have `doseBy: athlete`.
+1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events and their load, the athlete's goals, and which items have `doseBy: athlete`. Decide the season mode (see "Season mode") before judging anything.
 2. **Read the logs.** Call `get_logs` for the period (at most 31 days per call; make more calls for longer periods). Never judge from `get_exercise_stats` alone: it hides ended-early sets, skips (no log; see `skippedSets`), the drop across sets, notes, `effort` and `symptoms`. Use `get_exercise_stats` for bests and the longer trend.
 3. **Pick what to judge.** Give full verdicts for the main lifts and every active ladder, usually 2–4 exercises. Put accessories that are steady into one summary line, unless one has pain, skips or a ready step.
 4. **Judge each one** with the method below and give the verdict with the numbers behind it.
-5. **Answer plainly.** Lead with the answer: what moved, what stalled, what was missed. Name the exercises, numbers and dates.
+5. **Answer plainly.** Lead with the answer: what moved, what stalled, what was missed. Name the exercises, numbers and dates. If the athlete has goals, close with one line per goal: the training done for its pillars and any benchmark they actually tested. Never claim a lift improved their sport ("your plank went up, so your serve is better"): report what was trained and measured, nothing more.
 6. **Offer the changes.** Propose at most 2 changes at a time and write them only after the user agrees (see "Writing changes").
 
 ## Judging an exercise
@@ -26,12 +26,12 @@ There are two modes:
 Go down this list; the first match is the verdict. "Sessions" means sessions of this exercise unless it says otherwise.
 
 1. **Ease off (pain):** a tracked area that loads this exercise above 3/10, worse at the next session, or sharp pain in a note or in what the athlete tells you. Follow the server's pain guidance and change one thing first (range, load, support or tempo). On a ladder, go back to that ladder's baseline (the last dose completed in full at the current level). Red-flag signs go to a clinician, not the program.
-2. **Ease off (gap):** 10 or more days since the athlete last trained this exercise (14 or more if they usually train it once a week). Restart a little below where they stopped; missed sessions aren't made up.
+2. **Ease off (gap):** 10 or more days since the athlete last trained this exercise (14 or more if they usually train it once a week). Restart a little below where they stopped; missed sessions aren't made up. If the gap was filled with matches or a tournament rather than rest, drop one set and keep the weight: they weren't idle.
 3. **Hold (ask):** a skipped set (`skippedSets`) or abandoned session in the latest session, with no reason in a note or in this chat. Ask why before judging. Once you have the reason, judge with it.
-4. **Calibrate:** fewer than 3 logged sessions. Help find the working weight (up or down); no progression verdict yet.
+4. **Calibrate:** fewer than 3 logged sessions (2 for an exercise trained once a week). Help find the working weight (up or down); no progression verdict yet. If every set was complete and the session felt easy (`effort` 5 or lower), move the weight up now rather than waiting.
 5. **Hold (pain rising):** across the last 3 sessions that loaded the area, its level rose by 2 or more points in total, or reached 3/10 when it usually sits at 0–1, even though it's still acceptable. Step nothing up and write nothing new; if it rises again next session, Ease off.
 6. **Ease off (load):** set 1 under target, or the last set 3 or more under target, in 2 sessions in a row at the same weight. About 5–10% lighter, written to the program after the athlete's yes.
-7. **Adjust (stall):** 4 sessions in a row with no gain in top set, estimated 1RM or total reps. This includes being stuck 1–2 reps short. Don't count a session that a gap, pain, or an unusual match explains (a second match that week, a tournament); a match the athlete plays every week is their normal and counts. Change one thing: the rep target, the variation, or about 10% lighter to build back up. In season, holding a lift cleanly at the planned dose is maintenance, not a stall.
+7. **Adjust (stall):** 4 sessions in a row (3 for an exercise trained once a week) with no gain in top set, estimated 1RM or total reps. This includes being stuck 1–2 reps short. Don't count a session that a gap, pain, or an unusual match explains (a second match that week, a tournament); a match the athlete plays every week is their normal and counts. Change one thing: the rep target, the variation, or about 10% lighter to build back up. In season (see "Season mode"), a lift held cleanly at the planned dose, with the same or lower `effort`, is **Hold (maintaining)**, not a stall: say it's on plan.
 8. **Hold (missed target):** any set ended early, or any set after the first 1–2 reps under target.
 9. **Progress:** earned under "How things move on" below.
 10. Otherwise **Hold**: repeat the same prescription.
@@ -46,7 +46,18 @@ Pain is logged per body area at Finish, not per exercise. Apply it only to exerc
 
 `effort` is session RPE. A high number on a session that was meant to be moderate, with every set complete, counts against moving on: say so, and hold or move by reps rather than weight.
 
+## Season mode
+
+Decide it from the events and their load before judging, and say which one you used in a line.
+
+- **In season:** 2 or more matches or tournament days in each of the last 2 weeks, or a tournament in the next 14 days. Main lower-body and back-loaded lifts aim to hold strength: keep the dose (sets, reps and weight), keep `effort` around 7 or below, and don't push them to the top of the rep range. Upper-body and accessory work can still move on. Power and jump work stays a short primer (2 to 3 sets of 3 to 4) and doesn't progress.
+- **Building:** fewer matches than that. Everything can progress as below.
+
+The athlete can overrule the mode: an athlete who wants to build through a light season can.
+
 ## How things move on
+
+- **Power and jump work** (throws, jumps, hops, bounds, sprints): progress by intent, height, distance or a harder version, never by adding reps. Keep 3 to 5 crisp reps per set; if quality drops, the set ends. A ladder for a hop or jump moves by its levels as usual.
 
 - **One thing at a time** (reps, sets, weight or level), and for anything off a ladder, at most once every 1–2 weeks for that exercise. Earned twice in one week still means one step.
 - **Weighted lifts (double progression).** Nextset stores one rep target, not a range, so keep the range in mind: about 5–8 reps for main lifts, 8–15 for accessories. After 2 clean sessions at the current dose (every set complete, and `effort` in line with what the session was meant to be), add 1–2 reps to the target. Once it's at the top of the range and clean for 2 sessions, add the smallest weight step and go back to the bottom of the range.
