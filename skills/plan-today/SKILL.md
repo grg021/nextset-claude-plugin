@@ -9,18 +9,27 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
 
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the athlete's program, rules, ladders, bests, events and recent training. Then call `get_today` for the date you're changing to see what's already planned and whether that session has started.
+1. **Read context first.** Call `get_athlete_context` for the athlete's program, rules, ladders, bests, events and their load, readiness and recent training. Then call `get_today` for the date you're changing to see what's already planned and whether that session has started.
 2. **Check the date.** `set_today_session` takes a `date` from today through 6 days ahead, in the athlete's time zone. It is refused once that day's session has started, finished or been abandoned, and on a rest day until the rest event is cancelled. If it's refused, tell the user why and offer what still works: another date, or logging what they did with `log_sets`.
-3. **Work out the change.** Keep what the user didn't ask to change. For a time limit, keep the main lifts and trim accessories, sets or rest before dropping the main work.
-4. **Apply the athlete's rules yourself.** The server stores the session as written and does not apply the athlete's rules, cap load or adjust for pain. Follow every rule from `get_athlete_context` (for example "no overhead pressing") in what you write.
-5. **Pick real exercises.** Use exercises already in the session or from `list_exercises`. Add a new exercise with `add_exercise` only if nothing in the library fits.
-6. **Set targets from recent history.** For each loaded exercise, read its last sessions in `get_logs` (not `get_exercise_stats` alone, which hides ended-early sets, skips and notes):
+3. **Ask how they feel, before any numbers.** Unless the user already said, or the ask is only about time or equipment, ask one short question: energy, soreness, and any joint or tendon that's bothering them. Don't open with their HRV or sleep: a number can talk someone into feeling tired.
+4. **Weigh readiness, and ease the whole session only when signals agree.** Look at three signals:
+   - **Feel:** low energy or unusual soreness in what they just told you.
+   - **Body data:** in readiness, several days of HRV below or resting heart rate above their usual range, or 2 or more short nights in a row. One night outside the range doesn't count.
+   - **Recent sport:** a hard or long match or session yesterday (an event's load, or a workout in readiness).
+   Suggest easing the session only when 2 of the 3 point the same way. The match rules in step 8 (lower-body work and jumps lighter around a match) apply on their own, without a second signal. If the user says they feel ill or unusually drained, offer the lighter version or rest anyway; it's their call. Pain beats everything: a sore joint or tendon is a reason to change what loads it, even with perfect numbers. When readiness changed your suggestion, say so, and after the user agrees set `healthAdjusted` on the write.
+5. **Work out the change.** Keep what the user didn't ask to change. For a time limit, keep the main lifts and trim accessories, sets or rest before dropping the main work.
+   - **To make a day lighter,** cut volume first: one set fewer per lift, and less jumping and slow lowering work, keeping the working weight. Lower the weight only for pain, after a gap (step 8), or when the user asks.
+   - **On a borderline day,** offer two versions in one line, the planned session or a lighter one with one set fewer per lift, and let the user pick.
+   - **Push back gently.** If the user wants to skip hard work with no pain, no match tomorrow or the day after and nothing hard yesterday, offer a shorter version first ("2 good sets instead of 3") and say why it helps their goal. It's their call; never push through pain.
+6. **Apply the athlete's rules yourself.** The server stores the session as written and does not apply the athlete's rules, cap load or adjust for pain. Follow every rule from `get_athlete_context` (for example "no overhead pressing") in what you write.
+7. **Pick real exercises.** Use exercises already in the session or from `list_exercises`. Add a new exercise with `add_exercise` only if nothing in the library fits.
+8. **Set targets from recent history.** For each loaded exercise, read its last sessions in `get_logs` (not `get_exercise_stats` alone, which hides ended-early sets, skips and notes):
    - By default, keep the planned dose (what `get_today` shows for that day). If the athlete missed it last time (sets ended early or under target), don't raise anything. Don't use a one-day session to slip in a progression: moving on goes through the review-progress skill and the program.
-   - Lighter for today when the athlete asked; after a gap of 10 days or more (14 if they usually train it once a week), restarting a little below where they stopped; with a match in the next 2 days or one played the day before (lighten lower-body load or drop a set); or when a tracked area that loads the exercise is above 3/10.
+   - Lighter for today when the athlete asked; after a gap of 10 days or more (14 if they usually train it once a week), restarting a little below where they stopped, or with one set fewer at the same weight if the gap was filled with matches or a tournament; with a match tomorrow or the day after, or a hard one played the day before (drop a set from lower-body work and skip jumps); or when a tracked area that loads the exercise is above 3/10.
    - A new exercise gets a conservative starting weight; say in the `coachNote` that it's a first guess to adjust.
    - Items with `doseBy: athlete` keep their dose unless the athlete asks.
-7. **Write it once.** Call `set_today_session` with the `date`, the full session, `timeBudgetMinutes` when the user gave a time, and a short `coachNote` saying what changed and why, in plain words.
-8. **Tell the user** what changed in a line or two, and that it's ready to start in Nextset on that day. Mention anything the result lists in `changes` or `noWeight`.
+9. **Write it once.** Call `set_today_session` with the `date`, the full session, `timeBudgetMinutes` when the user gave a time, and a short `coachNote` saying what changed and why, in plain words.
+10. **Tell the user** what changed in a line or two, and that it's ready to start in Nextset on that day. Mention anything the result lists in `changes` or `noWeight`.
 
 ## Notes
 
@@ -28,3 +37,4 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
 - To play a different program day on a date instead of writing a new session, use `set_day_routine` (see the plan-around-games skill).
 - If the user mentions pain, follow the server's safety guidance before changing anything.
 - Ask before adding a rest day or changing the program when the user didn't ask for that.
+- To lay out the whole week around matches, use the plan-week skill.

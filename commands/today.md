@@ -7,4 +7,4 @@ Use the plan-today skill to plan or change the user's workout in Nextset. Use to
 
 The user's ask: $ARGUMENTS
 
-If the ask is empty, read today's session with `get_today`, show it in a few lines, and ask what they'd like to change.
+If the ask is empty, read today's session with `get_today`, show it in a few lines, and ask how they feel today and whether they'd like to change anything. Weigh their answer with readiness and recent matches as the skill says.

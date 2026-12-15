@@ -4,15 +4,17 @@ Nextset is a workout tracker for iPhone and Android that Claude can read and wri
 
 ## What Claude can do with Nextset
 
-- Change today's session, or any day in the coming week, in one ask: shorter, different equipment, a swap.
+- Plan your whole week around your matches and calendar in one chat, so each day is ready in the app.
+- Change today's session, or any day in the coming week, in one ask: shorter, different equipment, a swap. Claude asks how you feel and weighs your sleep and recovery from Apple Health when you share it.
 - Plan around your games and matches: add them to your calendar, set rest days, keep the day before light.
 - Keep your standing rules, like "no overhead pressing this month", every time it writes a session.
 - Read your logs and exercise bests, and move you up a progression ladder when you're ready.
-- Build or change a whole program: weekly schedule, days, goals and rules.
+- Build or change a whole program around your goals: weekly schedule, days, goals and rules.
 - Log sets you did away from the app, like a park session.
 
 ## Try asking
 
+- "Plan my week. I have doubles on Wednesday and a tournament on Saturday."
 - "I've only got 30 minutes today. Shorten my session."
 - "I have a tennis match on Saturday. Add it and keep Friday light."
 - "No overhead pressing this month."
@@ -21,13 +23,13 @@ Nextset is a workout tracker for iPhone and Android that Claude can read and wri
 - "Swap Bulgarian split squats for a dumbbell exercise on every leg day."
 - "I did 3 sets of 10 pull-ups at the park this morning. Log them."
 
-You can also type `/today` to change today's workout, `/review` to review recent training, or `/checkin` right after a workout.
+You can also type `/week` to plan your week, `/today` to change today's workout, `/review` to review recent training, or `/checkin` right after a workout.
 
 ## What's inside
 
 - **Nextset connector:** connects Claude to your Nextset account. Sign in with your Nextset account the first time you connect it.
-- **Skills:** plan-today, plan-around-games, review-progress and build-program, which tell Claude which Nextset tools to use for each kind of ask.
-- **Commands:** `/today`, `/review` and `/checkin`.
+- **Skills:** plan-week, plan-today, plan-around-games, review-progress and build-program, which tell Claude which Nextset tools to use for each kind of ask.
+- **Commands:** `/week`, `/today`, `/review` and `/checkin`.
 
 ## You stay in charge
 
@@ -39,7 +41,7 @@ A Nextset account and the Nextset app on your phone.
 
 ## Data
 
-The plugin sends your requests and the workout details Claude reads or writes (sessions, sets, events, rules and program changes) to your own Nextset account through the Nextset connector at www.gonextset.com. The plugin itself stores nothing and contacts no other service. See the [privacy policy](https://www.gonextset.com/privacy).
+The plugin sends your requests and the workout details Claude reads or writes (sessions, sets, events, rules and program changes) to your own Nextset account through the Nextset connector at www.gonextset.com. The plugin itself stores nothing and contacts no other service. When you plan your week, Claude may read a calendar you have already connected in Claude, using that connector. See the [privacy policy](https://www.gonextset.com/privacy).
 
 ## Support
 
