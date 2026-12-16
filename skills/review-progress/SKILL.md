@@ -1,6 +1,6 @@
 ---
 name: review-progress
-description: Review the user's Nextset training logs, personal bests and progression ladders, judge each main exercise as Progress, Hold, Ease off or Adjust, and move it on when it's earned. Use when the user asks how training is going, whether they're progressing, what their bests are, how a lift has moved, whether they're ready to move up, or says they just finished a workout ("just finished", "check in").
+description: Review the user's Nextset training logs, personal bests and progression ladders, judge each main exercise as Progress, Hold, Ease off or Adjust, and move it on when it's earned. Use when the user asks how training is going, whether they're progressing, what their bests are, how a lift has moved, whether they're ready to move up, whether they need a lighter week or deload, or says they just finished a workout ("just finished", "check in").
 ---
 
 # Review progress
@@ -66,6 +66,18 @@ The athlete can overrule the mode: an athlete who wants to build through a light
 - **Bodyweight and sets of more than 12 reps:** there's no estimated 1RM, so judge by total reps across the sets.
 - **Ladders:** trust the clean count in `get_athlete_context`; don't recount it from `get_logs`, which only covers 31 days a call. Suggest moving up once `cleanCount` reaches `cleanNeeded` (a guide, not a gate) and the area is quiet. `set_ladder_level` moves one level at a time. A level the athlete moved themselves (its `lastChange` has `by` set to athlete) is their choice; ask before moving it back.
 - **The athlete's own doses.** Items with `doseBy: athlete` are theirs. You can suggest a step, but only change them if they ask.
+
+## A lighter week
+
+A planned lighter week lets fatigue clear without losing strength. Offer one, in its own line after the verdicts, when either is true:
+
+- 4 to 8 weeks of steady building since the last lighter week, a break or a tournament week (check the events and the logs), or
+- 2 or more main lifts land on Ease off (load) or Adjust (stall) in the same review.
+
+The lighter week keeps the same exercises and roughly the same weights, cuts the sets to about half, and drops accessories and extra jump work. Matches stay as they are. Don't offer it in season when the athlete is already on maintenance doses, or during a gap: they are already training less.
+
+- It counts as one of the 2 changes you can propose, and it replaces the per-lift Ease off (load) and Adjust (stall) changes: those wait until the week after, and are judged again then.
+- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
 
 ## Writing changes
 
