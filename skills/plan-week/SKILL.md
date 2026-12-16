@@ -1,15 +1,17 @@
 ---
 name: plan-week
-description: Plan the user's coming Nextset training week around their calendar, matches, court or field sessions, travel, recovery and how they feel. Use when they ask to plan their week, say "what should this week look like", run the week command, or start a new week of training.
+description: Plan the user's coming Nextset training week around their calendar, matches, games, tournaments, court or field sessions, coach sessions, travel, recovery and how they feel. Use when they ask to plan their week, say "what should this week look like", run the week command, start a new week of training, mention an upcoming match or trip, or ask to keep a day light, add a rest day or move a workout this week.
 ---
 
 # Plan the week
 
 A good coach plans the week before it starts. One short chat here sets up every training day in Nextset, so on each day the athlete can just open the app and tap Start, without asking again. The sport comes first: gym days are placed so they don't cost the athlete their matches.
 
+For one event or one change ("match on Saturday, keep Friday light", "move Thursday's workout", "add a rest day Sunday"), take the quick path at the end instead of planning the whole week.
+
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the program and weekly schedule, rules, events and their load, ladders, the last 14 days of training, readiness and the athlete's goals (profile goals and program goals).
+1. **Read context first.** Call `get_athlete_context` for the program, its summary and weekly schedule, rules, events and their load, ladders, the last 14 days of training, readiness and the athlete's goals (profile goals and program goals).
 2. **Read the calendar.** If the user has a calendar connected in Claude, read the next 7 days, and the last 7 for anything that wasn't recorded. Look for matches, tournaments, league nights, lessons, court or field bookings, travel and very late nights. If no calendar is connected, ask the user to list this week's matches and sessions in one message. Don't guess events from vague titles: ask.
 3. **Ask what you need about the sport, in one message.** For each match or session this week that has no load yet: the format (for example casual hit, drills, doubles, competitive singles, tournament) and roughly how long. For each one last week with no effort recorded: how hard it was, 0 to 10, and anything that felt beaten up. Ask also how they feel today in one line. Keep this to one short message, and skip anything the user already told you.
 4. **Record the events the user confirmed.** These are facts, not plan changes, so they can be written now. Call `upsert_events` with each event's kind, date and `load` (format, minutes, effort once played, and a short note such as "served a lot" or "hard court"). Update an existing event by its id rather than adding a duplicate; a `load` you send updates only the fields in it. An event the athlete made in the app can't be changed here: keep its details in the chat and don't add a duplicate.
@@ -32,10 +34,21 @@ A good coach plans the week before it starts. One short chat here sets up every 
    - Leave alone any day that already plays the right thing.
 9. **Read the week back.** Call `get_today` for each changed date and confirm the week in a few short lines. Mention that each day is ready in Nextset, so they can open the app and start without asking.
 
+## Quick path: one match or one change
+
+1. Read context (step 1). Record the event with `upsert_events` (step 4): kinds are `match`, `tournament`, `coach_session`, `travel`, `rest` and `other`. Check for an event on that date first so you update it rather than add a duplicate; an event the athlete made in the app can't be changed here. After a match is played, ask how hard it was (0 to 10) and send that effort in its `load`.
+2. Apply the placement rules in step 6 to the days around it only: the day before, the day after, and the hardest day if it now sits less than 2 days before the match. Leave every other day as it is.
+3. Say what you'd change in a line or two and write it after the user agrees (step 8). A change the user asked for in plain words ("keep Friday light") is their yes for that change.
+4. Read back the changed dates with `get_today`.
+
+"Just this week" means one-date changes with `set_today_session`, `set_day_routine` and `set_rest_day`, never a program edit. To undo a rest day, cancel its event with `upsert_events`.
+
 ## Notes
 
 - This changes this week only. A change to every future week goes through the build-program skill.
 - Sessions for days 7 to 13 ahead can't be written yet: move the program day with `set_day_routine` now, and adjust the dose when that day is within 6 days.
 - If the user mentions pain, follow the server's safety guidance before placing anything.
 - Health data never changes a session by itself: suggest, and write only after the user agrees.
+- Ask before any change the user didn't request, such as a rest day or moving a hard session.
+- If the program summary says a lighter week is due, or the user says they agreed one, propose it: same exercises and roughly the same weights, about half the sets, accessories and extra jump work out.
 - Don't promise results on court. Explain choices in training terms, like "keeps your legs fresh for Saturday".

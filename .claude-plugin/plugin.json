@@ -1,7 +1,7 @@
 {
   "name": "nextset",
   "displayName": "Nextset: Gym & Strength Workout Tracker",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Workout tracker and gym log for iPhone and Android that Claude can edit. Ask Claude to fit today into 30 minutes or plan around a match; Nextset runs it with timers and logs every set. Share sleep, resting heart rate and HRV from Apple Health and Claude can plan today's session around how you recovered.",
   "author": {
     "name": "Nextset",

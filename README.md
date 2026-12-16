@@ -8,7 +8,7 @@ Nextset is a workout tracker for iPhone and Android that Claude can read and wri
 - Change today's session, or any day in the coming week, in one ask: shorter, different equipment, a swap. Claude asks how you feel and weighs your sleep and recovery from Apple Health when you share it.
 - Plan around your games and matches: add them to your calendar, set rest days, keep the day before light.
 - Keep your standing rules, like "no overhead pressing this month", every time it writes a session.
-- Read your logs and exercise bests, and move you up a progression ladder when you're ready.
+- Read your logs and exercise bests, move you up a progression ladder when you're ready, and suggest a lighter week when you need one.
 - Build or change a whole program around your goals: weekly schedule, days, goals and rules.
 - Log sets you did away from the app, like a park session.
 
@@ -28,7 +28,7 @@ You can also type `/week` to plan your week, `/today` to change today's workout,
 ## What's inside
 
 - **Nextset connector:** connects Claude to your Nextset account. Sign in with your Nextset account the first time you connect it.
-- **Skills:** plan-week, plan-today, plan-around-games, review-progress and build-program, which tell Claude which Nextset tools to use for each kind of ask.
+- **Skills:** plan-week, plan-today, review-progress and build-program, which tell Claude which Nextset tools to use for each kind of ask.
 - **Commands:** `/week`, `/today`, `/review` and `/checkin`.
 
 ## You stay in charge

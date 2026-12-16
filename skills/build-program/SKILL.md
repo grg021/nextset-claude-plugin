@@ -16,19 +16,24 @@ The user wants their program in Nextset built or changed for every week going fo
    - Store them with `update_profile` as `goals`, one line per goal with its pillars, so every later chat sees them.
    - Use `set_program_goal` only for a measurable benchmark the athlete will actually test (a hold time, reps or a weight on one exercise). If the program still carries a goal from a preset that no longer fits, offer to remove it.
    - Promise no results on court or about pain. Talk about what the program trains, not what it will fix. If they have pain now, follow the server's safety guidance before building around it.
-3. **Outline the change.** Write a short plan in the chat: the days, the main exercises on each, sets and reps, which pillar each main exercise serves, and anything that changes from today's program. Put power and jump work early in a session, after the warm-up. Ask the user to confirm or adjust.
-4. **Pick real exercises.** Use `list_exercises` to match names in the library. Add a missing one with `add_exercise`.
-5. **Write it after the user agrees.**
+3. **Size it with these defaults,** unless the athlete or their coach says otherwise:
+   - Strength days: 2 or 3 a week while building, 1 or 2 in season (as the plan-week skill defines it). One heavy session a week is enough to hold strength in season, as long as the weight stays heavy.
+   - Main lifts 2 to 4 working sets, accessories 2 or 3. Fewer, better sessions beat more, shorter ones for someone who also plays.
+   - Every day opens with a warm-up of 5 to 10 minutes for what that day and their sport load.
+   - Plan a lighter week every 4 to 8 weeks of building (same exercises and weights, about half the sets). Mention it in the summary with `set_program_info` so later chats see it; the plan-week skill proposes it when it's due.
+4. **Outline the change.** Write a short plan in the chat: the days, the main exercises on each, sets and reps, which pillar each main exercise serves, and anything that changes from today's program. Put power and jump work early in a session, after the warm-up. Ask the user to confirm or adjust.
+5. **Pick real exercises.** Use `list_exercises` to match names in the library. Add a missing one with `add_exercise`.
+6. **Write it after the user agrees.**
    - Add or change days with `set_program_day` (`create: true` adds a new day). Remove a day with `remove_program_day`, and order days with `set_program_day_order`.
    - Set the weekly schedule with `set_program_week`.
    - Set the name and summary with `set_program_info`.
    - Add goals, ladders and rules with `set_program_goal`, `set_program_ladder` and `set_program_rule` (and their `remove_` tools).
-6. **Read it back.** Call `get_athlete_context` again and tell the user what the program now looks like.
+7. **Read it back.** Call `get_athlete_context` again and tell the user what the program now looks like.
 
 ## Notes
 
 - Editing a preset program makes a custom copy; say so if the user started from a preset.
 - On the empty "Build with your coach" program, the other program tools are refused until a day is scheduled with `set_program_day` (`create: true` and `weekdays`), so start there.
 - For a personal standing rule ("no overhead pressing this month"), use `set_athlete_rule` and `remove_athlete_rule`; no program edit is needed.
-- For a change to one date only, use the plan-today or plan-around-games skill instead. To lay out one week around matches, use the plan-week skill.
+- For a change to one date only, use the plan-today skill instead. To lay out one week around matches, or fit training around one match or trip, use the plan-week skill.
 - Respect the athlete's own rules, and follow the server's safety guidance if the user mentions pain or injury.

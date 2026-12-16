@@ -17,7 +17,7 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
    - **Body data:** in readiness, several days of HRV below or resting heart rate above their usual range, or 2 or more short nights in a row. One night outside the range doesn't count.
    - **Recent sport:** a hard or long match or session yesterday (an event's load, or a workout in readiness).
    Suggest easing the session only when 2 of the 3 point the same way. The match rules in step 8 (lower-body work and jumps lighter around a match) apply on their own, without a second signal. If the user says they feel ill or unusually drained, offer the lighter version or rest anyway; it's their call. Pain beats everything: a sore joint or tendon is a reason to change what loads it, even with perfect numbers. When readiness changed your suggestion, say so, and after the user agrees set `healthAdjusted` on the write.
-5. **Work out the change.** Keep what the user didn't ask to change. For a time limit, keep the main lifts and trim accessories, sets or rest before dropping the main work.
+5. **Work out the change.** Keep what the user didn't ask to change. For a time limit, keep the main lifts and trim accessories, sets or rest before dropping the main work. Keep a short warm-up: trim it, never drop it to save time.
    - **To make a day lighter,** cut volume first: one set fewer per lift, and less jumping and slow lowering work, keeping the working weight. Lower the weight only for pain, after a gap (step 8), or when the user asks.
    - **On a borderline day,** offer two versions in one line, the planned session or a lighter one with one set fewer per lift, and let the user pick.
    - **Push back gently.** If the user wants to skip hard work with no pain, no match tomorrow or the day after and nothing hard yesterday, offer a shorter version first ("2 good sets instead of 3") and say why it helps their goal. It's their call; never push through pain.
@@ -33,8 +33,8 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
 
 ## Notes
 
-- This changes one date only. For "every leg day" or "from now on", use the build-program skill instead.
-- To play a different program day on a date instead of writing a new session, use `set_day_routine` (see the plan-around-games skill).
+- This changes one date only. For "every leg day" or "from now on", use the build-program skill instead. For a match or trip this week, use the plan-week skill.
+- To play a different program day on a date instead of writing a new session, use `set_day_routine` (see the plan-week skill).
 - If the user mentions pain, follow the server's safety guidance before changing anything.
 - Ask before adding a rest day or changing the program when the user didn't ask for that.
 - To lay out the whole week around matches, use the plan-week skill.
