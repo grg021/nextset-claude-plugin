@@ -28,8 +28,14 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
    - Lighter for today when the athlete asked; after a gap of 10 days or more (14 if they usually train it once a week), restarting a little below where they stopped, or with one set fewer at the same weight if the gap was filled with matches or a tournament; with a match tomorrow or the day after, or a hard one played the day before (drop a set from lower-body work and skip jumps); or when a tracked area that loads the exercise is above 3/10.
    - A new exercise gets a conservative starting weight; say in the `coachNote` that it's a first guess to adjust.
    - Items with `doseBy: athlete` keep their dose unless the athlete asks.
-9. **Write it once.** Call `set_today_session` with the `date`, the full session, `timeBudgetMinutes` when the user gave a time, and a short `coachNote` saying what changed and why, in plain words.
-10. **Tell the user** what changed in a line or two, and that it's ready to start in Nextset on that day. Mention anything the result lists in `changes` or `noWeight`.
+9. **Give every exercise that needs it a teaching cue.** The athlete reads a prescription's `cue` under the exercise while they work, so it should teach the movement, not repeat the numbers. Check each exercise in the session:
+   - It needs a cue when it's new to the athlete (no logs), technical (loaded squats, hinges, presses and rows, single-leg work, jumps, throws, rotational power), or it loads an area with recent pain or a note.
+   - Read the guides of those exercises in one call: `list_exercises` with `ids`. Each guide has `cues` (what a coach says mid-set) and `fixes` (something the athlete might notice, and the cue that fixes it).
+   - Pick one: the main cue, or the fix that matches what the athlete told you ("knee felt it last time" on a goblet squat: "Push your knees out over your little toes"). Write it in plain words, with no anatomy or muscle terms, pointing at the floor, the bar or an image where you can, and keep it under about 70 characters (shorten a fix if needed).
+   - Side order and other logistics go in the `coachNote`. A hold length the set needs can lead the cue ("5 s holds; push the floor away"), and so can a rep range the program's day already shows there ("8–12 reps; elbows to your back pockets").
+   - An exercise with `hasGuide: false` gets a guide with cues first, with `update_exercise`.
+10. **Write it once.** Call `set_today_session` with the `date`, the full session, `timeBudgetMinutes` when the user gave a time, and a short `coachNote` saying what changed and why, in plain words.
+11. **Tell the user** what changed in a line or two, and that it's ready to start in Nextset on that day. Mention anything the result lists in `changes` or `noWeight`.
 
 ## Notes
 

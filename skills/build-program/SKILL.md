@@ -22,7 +22,7 @@ The user wants their program in Nextset built or changed for every week going fo
    - Every day opens with a warm-up of 5 to 10 minutes for what that day and their sport load.
    - Plan a lighter week every 4 to 8 weeks of building (same exercises and weights, about half the sets). Mention it in the summary with `set_program_info` so later chats see it; the plan-week skill proposes it when it's due.
 4. **Outline the change.** Write a short plan in the chat: the days, the main exercises on each, sets and reps, which pillar each main exercise serves, and anything that changes from today's program. Put power and jump work early in a session, after the warm-up. Ask the user to confirm or adjust.
-5. **Pick real exercises.** Use `list_exercises` to match names in the library. Add a missing one with `add_exercise`.
+5. **Pick real exercises.** Use `list_exercises` to match names in the library. Add a missing one with `add_exercise`, with its `cues` and `fixes`. For each main and technical exercise (loaded squats, hinges, presses and rows, single-leg work, jumps, throws), read its guide with `list_exercises` and `ids` and put its main cue in the prescription's `cue`, so the athlete sees it every time the day plays. Keep rep ranges and other logistics out of the cue. An exercise with `hasGuide: false` gets a guide with cues, with `update_exercise`.
 6. **Write it after the user agrees.**
    - Add or change days with `set_program_day` (`create: true` adds a new day). Remove a day with `remove_program_day`, and order days with `set_program_day_order`.
    - Set the weekly schedule with `set_program_week`.
