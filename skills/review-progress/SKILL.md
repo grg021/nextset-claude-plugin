@@ -14,11 +14,11 @@ There are two modes:
 
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events and their load, the athlete's goals, and which items have `doseBy: athlete`. Decide the season mode (see "Season mode") before judging anything.
+1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events and their load, the athlete's goals, which items have `doseBy: athlete`, their `age` and the `season` plan. Decide the season mode (see "Season mode") before judging anything.
 2. **Read the logs.** Call `get_logs` for the period (at most 31 days per call; make more calls for longer periods). Never judge from `get_exercise_stats` alone: it hides ended-early sets, skips (no log; see `skippedSets`), the drop across sets, notes, `effort` and `symptoms`. Use `get_exercise_stats` for bests and the longer trend. When the athlete shares Health, call `get_sleep_and_recovery` to set sleep, resting heart rate and HRV beside the training. Nextset keeps only the last two weeks of Health days, so for a longer review say the earlier weeks have no Health data kept, not that nothing was recorded.
 3. **Pick what to judge.** Give full verdicts for the main lifts and every active ladder, usually 2–4 exercises. Put accessories that are steady into one summary line, unless one has pain, skips or a ready step.
 4. **Judge each one** with the method below and give the verdict with the numbers behind it.
-5. **Answer plainly.** Lead with the answer: what moved, what stalled, what was missed. Name the exercises, numbers and dates. If a ladder has a `benchmark`, give it one line: the levels passed and when (`passed`), read against the norm, in the words of `norm` ("level 3 passed on 2 Dec; level 4 is the norm"). Levels are 0-based in the tools (`level`, `passed`, `normLevel`); say them 1-based to the athlete, with the level's name where the context gives one. If it is `unchecked`, say once that it hasn't been tested in 6 weeks. If the athlete has goals, close with one line per goal: the training done for its pillars and any benchmark they actually tested. Never claim a lift improved their sport ("your plank went up, so your serve is better"): report what was trained and measured, nothing more.
+5. **Answer plainly.** Lead with the answer: what moved, what stalled, what was missed. Name the exercises, numbers and dates. If the athlete has goals, close with one line per goal: the training done for its pillars and any benchmark they actually tested. Never claim a lift improved their sport ("your plank went up, so your serve is better"): report what was trained and measured, nothing more.
 6. **Offer the changes.** Propose at most 2 changes at a time and write them only after the user agrees (see "Writing changes").
 
 ## Judging an exercise
@@ -36,7 +36,7 @@ Go down this list; the first match is the verdict. "Sessions" means sessions of 
 9. **Progress:** earned under "How things move on" below.
 10. Otherwise **Hold**: repeat the same prescription.
 
-**Matches don't change the verdict.** A match in the 2 days after the next session, or one played the day before it, is a reason to lighten lower-body and sport-loaded work for that one session (the plan-today skill), not to hold back a step the athlete earned. The one exception is a benchmark test: see Benchmark ladders. Falling reps the day after a match are sport fatigue: don't count them as a missed target or a stall.
+**Matches don't change the verdict.** A match in the 2 days after the next session, or one played the day before it, is a reason to lighten lower-body and sport-loaded work for that one session (the plan-today skill), not to hold back a step the athlete earned. Falling reps the day after a match are sport fatigue: don't count them as a missed target or a stall.
 
 If the program doesn't track pain (`trackPain` is false) there are no pain levels: go by notes, skips and abandoned sessions, and treat an area as quiet when nothing in them points to it.
 
@@ -48,7 +48,14 @@ Pain is logged per body area at Finish, not per exercise. Apply it only to exerc
 
 ## Season mode
 
-Decide it from the events and their load before judging, and say which one you used in a line.
+Take it from the season plan when there is one: the block running now (`season` current, or `within` during a lighter week).
+
+- **Build:** everything can progress as below.
+- **Sharpen:** main lifts can move on by weight rather than reps (fewer sets, heavier, `effort` around 8); power work progresses as below.
+- **Compete:** as "In season" below.
+- **Taper, lighter week or break:** no verdicts that add anything. Report what was done and hold the dose; judge again in the next block.
+
+With no season plan, or no block now, decide it from the events and their load. Say which one you used in a line.
 
 - **In season:** 2 or more matches or tournament days in each of the last 2 weeks, or a tournament in the next 14 days. Main lower-body and back-loaded lifts aim to hold strength: keep the dose (sets, reps and weight), keep `effort` around 7 or below, and don't push them to the top of the rep range. Upper-body and accessory work can still move on. Power and jump work stays a short primer (2 to 3 sets of 3 to 4) and doesn't progress.
 - **Building:** fewer matches than that. Everything can progress as below.
@@ -65,20 +72,20 @@ The athlete can overrule the mode: an athlete who wants to build through a light
 - **Timed holds:** add 5–10 seconds per set up to about 45–60 seconds, then a harder version or added load.
 - **Bodyweight and sets of more than 12 reps:** there's no estimated 1RM, so judge by total reps across the sets.
 - **Ladders:** trust the clean count in `get_athlete_context`; don't recount it from `get_logs`, which only covers 31 days a call. Suggest moving up once `cleanCount` reaches `cleanNeeded` (a guide, not a gate) and the area is quiet. `set_ladder_level` moves one level at a time. A level the athlete moved themselves (its `lastChange` has `by` set to athlete) is their choice; ask before moving it back.
-- **Benchmark ladders** (a ladder with `benchmark`): progress is the levels passed, read against `norm` and `normLevel`. Never invent a score, a norm or a benchmark the ladder doesn't have. The session that completes a step-up is the test: offer it only on a day at least 48 hours before a match and not within 24–48 hours after a hard one, and say how to test from `protocol` (the pace, the setup, the weaker side sets the level, any pain ends the test). If the test was done another way (on a flat floor instead of an incline, say), the step still counts for training, but don't read it against the norm.
 - **The athlete's own doses.** Items with `doseBy: athlete` are theirs. You can suggest a step, but only change them if they ask.
 
 ## A lighter week
 
 A planned lighter week lets fatigue clear without losing strength. Offer one, in its own line after the verdicts, when either is true:
 
-- 4 to 8 weeks of steady building since the last lighter week, a break or a tournament week (check the events and the logs), or
+- 4 to 8 weeks of steady building, counting build and sharpen weeks (4 to 6 if `age` is 40 or over), since the last lighter week, taper or break (`season` lastLighter; without a season plan, check the events and the logs), or
+- session `effort` climbing on routine weights over the last 2 weeks, alongside poor sleep, a hard stretch at work or home, or low mood, or
 - 2 or more main lifts land on Ease off (load) or Adjust (stall) in the same review.
 
 The lighter week keeps the same exercises and roughly the same weights, cuts the sets to about half, and drops accessories and extra jump work. Matches stay as they are. Don't offer it in season when the athlete is already on maintenance doses, or during a gap: they are already training less.
 
 - It counts as one of the 2 changes you can propose, and it replaces the per-lift Ease off (load) and Adjust (stall) changes: those wait until the week after, and are judged again then.
-- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
+- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If they have a season plan, add the week to it as a lighter block with `set_season_plan`, keeping every other block, so the next one is counted from it If it runs into a taper or break that's fine; if the plan refuses it, shorten nothing else and tell the user it wasn't recorded. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
 
 ## Writing changes
 
@@ -93,7 +100,7 @@ When the athlete has just finished, keep the reply to 3 sentences or fewer:
 
 1. Read today's logs (`get_logs` for today) and the context.
 2. If something in today's log has no reason (a skipped set, a set ended early, an area at 2/10 or more with no note), ask about that one thing while it's fresh.
-3. Otherwise, if one exercise earned its next step today and its areas were quiet (0–1/10, or nothing in the notes if pain isn't tracked), offer that **one** step and write it only after they agree. If an area that loads it was at 2/10 or more, wait: pain is judged by how it feels the next morning, so say you'll look at it next time. On a benchmark ladder, count today as the test only if it was at least 48 hours before a match and not within 24–48 hours after a hard one; otherwise the step still counts for training, but don't read it against the norm.
+3. Otherwise, if one exercise earned its next step today and its areas were quiet (0–1/10, or nothing in the notes if pain isn't tracked), offer that **one** step and write it only after they agree. If an area that loads it was at 2/10 or more, wait: pain is judged by how it feels the next morning, so say you'll look at it next time.
 4. If they say where they felt an exercise or what went wrong ("felt the deadlift in my lower back"), find the matching fix in its guide (`list_exercises` with `ids`) and give it in one line; the next session's cue for that exercise should use it.
 5. Don't give a full report, change other days' sessions, or plan around today's tiredness here. That belongs to the plan-today skill.
 
