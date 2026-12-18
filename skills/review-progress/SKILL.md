@@ -86,7 +86,7 @@ A planned lighter week lets fatigue clear without losing strength. Offer one, in
 The lighter week keeps the same exercises and roughly the same weights, cuts the sets to about half, and drops accessories and extra jump work. Matches stay as they are. Don't offer it in season when the athlete is already on maintenance doses, or during a gap: they are already training less.
 
 - It counts as one of the 2 changes you can propose, and it replaces the per-lift Ease off (load) and Adjust (stall) changes: those wait until the week after, and are judged again then.
-- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If they have a season plan, add the week to it as a lighter block with `set_season_plan`, keeping every other block, so the next one is counted from it If it runs into a taper or break that's fine; if the plan refuses it, shorten nothing else and tell the user it wasn't recorded. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
+- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If they have a season plan, add the week to it as a lighter block with `set_season_plan`, keeping every other block, so the next one is counted from it. If it runs into a taper or break that's fine; if the plan refuses it, shorten nothing else and tell the user it wasn't recorded. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
 
 ## Writing changes
 
