@@ -24,6 +24,7 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
    - The day before a match: no strength block. Mobility, a short upper-body or core session, or rest. The day of a match: the program's warm-up or a "before you play" session if it has one.
    - The day after a hard match: recovery mobility, upper body, or rest.
    - Power and jump work goes on fresh days, early in the session, never the day after a hard match.
+   - A benchmark ladder (a ladder with `benchmark` in the context) that is ready to step up: put the session that would complete the step-up at least 48 hours before a match and not within 24–48 hours after a hard one. On other days that exercise is still trained as usual.
    - With 2 or fewer training days in a busy week, keep the main lifts and drop accessories rather than squeezing in more sessions.
    - Readiness over the last several days is context: a run of short nights, or HRV below and resting heart rate above the usual range for several days, is a reason to make the first hard day of the week a little lighter. One reading isn't.
 7. **Propose the week, then wait.** Show it day by day, one short line each: the date, what plays (program day, lighter version, mobility, rest) and why when it changes. Ask the user to confirm or adjust. Write no training change yet.
