@@ -93,7 +93,8 @@ When the athlete has just finished, keep the reply to 3 sentences or fewer:
 1. Read today's logs (`get_logs` for today) and the context.
 2. If something in today's log has no reason (a skipped set, a set ended early, an area at 2/10 or more with no note), ask about that one thing while it's fresh.
 3. Otherwise, if one exercise earned its next step today and its areas were quiet (0–1/10, or nothing in the notes if pain isn't tracked), offer that **one** step and write it only after they agree. If an area that loads it was at 2/10 or more, wait: pain is judged by how it feels the next morning, so say you'll look at it next time.
-4. Don't give a full report, change other days' sessions, or plan around today's tiredness here. That belongs to the plan-today skill.
+4. If they say where they felt an exercise or what went wrong ("felt the deadlift in my lower back"), find the matching fix in its guide (`list_exercises` with `ids`) and give it in one line; the next session's cue for that exercise should use it.
+5. Don't give a full report, change other days' sessions, or plan around today's tiredness here. That belongs to the plan-today skill.
 
 ## Notes
 

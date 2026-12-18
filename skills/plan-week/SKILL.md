@@ -29,7 +29,7 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
 7. **Propose the week, then wait.** Show it day by day, one short line each: the date, what plays (program day, lighter version, mobility, rest) and why when it changes. Ask the user to confirm or adjust. Write no training change yet.
 8. **Write it after the user agrees.**
    - A different program day on a date: `set_day_routine` (up to 13 days ahead).
-   - A lighter or changed session: `set_today_session` (today through 6 days ahead), with a short `coachNote` saying why, such as "Match tomorrow: upper body only". If Health data was a reason for it and the user agreed, set `healthAdjusted`.
+   - A lighter or changed session: `set_today_session` (today through 6 days ahead), with a short `coachNote` saying why, such as "Match tomorrow: upper body only". Give its new or technical exercises a teaching `cue` as the plan-today skill's cue check describes. If Health data was a reason for it and the user agreed, set `healthAdjusted`.
    - A rest day: `set_rest_day`, only when the user asked for one or agreed to it.
    - Leave alone any day that already plays the right thing.
 9. **Read the week back.** Call `get_today` for each changed date and confirm the week in a few short lines. Mention that each day is ready in Nextset, so they can open the app and start without asking.
