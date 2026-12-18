@@ -11,19 +11,25 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
 
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the program, its summary and weekly schedule, rules, events and their load, ladders, the last 14 days of training, readiness and the athlete's goals (profile goals and program goals).
+1. **Read context first.** Call `get_athlete_context` for the program, its summary and weekly schedule, rules, events and their load, ladders, the last 14 days of training, readiness, the athlete's goals (profile goals and program goals), their `age`, and the `season` plan: the block running this week, the next one and any A event coming up.
 2. **Read the calendar.** If the user has a calendar connected in Claude, read the next 7 days, and the last 7 for anything that wasn't recorded. Look for matches, tournaments, league nights, lessons, court or field bookings, travel and very late nights. If no calendar is connected, ask the user to list this week's matches and sessions in one message. Don't guess events from vague titles: ask.
-3. **Ask what you need about the sport, in one message.** For each match or session this week that has no load yet: the format (for example casual hit, drills, doubles, competitive singles, tournament) and roughly how long. For each one last week with no effort recorded: how hard it was, 0 to 10, and anything that felt beaten up. Ask also how they feel today in one line. Keep this to one short message, and skip anything the user already told you.
+3. **Ask what you need about the sport, in one message.** For each match or session this week that has no load yet: the format (for example casual hit, drills, doubles, competitive singles, tournament) and roughly how long. For each one last week with no effort recorded: how hard it was, 0 to 10, and anything that felt beaten up. Ask also how they feel today, and whether anything big is going on at work or home this week, in one line. Keep this to one short message, and skip anything the user already told you.
 4. **Record the events the user confirmed.** These are facts, not plan changes, so they can be written now. Call `upsert_events` with each event's kind, date and `load` (format, minutes, effort once played, and a short note such as "served a lot" or "hard court"). Update an existing event by its id rather than adding a duplicate; a `load` you send updates only the fields in it. An event the athlete made in the app can't be changed here: keep its details in the chat and don't add a duplicate.
-5. **Decide the mode for this week.**
-   - **In season:** 2 or more matches or tournament days in each of the last 2 weeks, or a tournament in the next 14 days. Strength is maintenance: main lower-body and back-loaded lifts keep their current dose at an effort around 7 out of 10 at most, accessories are the first thing to drop in a busy week, and power work is a short primer.
-   - **Building:** fewer matches than that. Strength days can progress as the review-progress skill says.
-   Tell the user which mode you used and why, in one line. They can overrule it.
+5. **Decide the mode for this week from the season plan.** Use the block running this week (`season` current; during a lighter week, `within` is the block around it):
+   - **Build:** strength days can progress as the review-progress skill says.
+   - **Sharpen:** about 2 strength days, fewer sets and heavier, power and speed work first in the session.
+   - **Compete:** strength is maintenance: main lower-body and back-loaded lifts keep their current dose at an effort around 7 out of 10 at most, at least one heavy session in the week (2 if `age` is 40 or over), accessories are the first thing to drop in a busy week, and power work is a short primer.
+   - **Taper** (the days before an A event) or **lighter week:** same days, same exercises and weights, about half the sets, accessories and extra jump work out. Never lighten the weights for a taper.
+   - **Break:** little or no lifting; mobility, other sport or rest, as the athlete likes.
+   With no season plan, or no block this week, fall back to counting matches: **in season** (treat as compete) is 2 or more matches or tournament days in each of the last 2 weeks, or a tournament in the next 14 days; otherwise **building**. Then offer once to plan their season with the plan-season skill.
+   Tell the user which mode you used and why, in one line. They can overrule it. A tournament with priority A that has no taper before it in the plan is worth one line: offer to add one.
 6. **Place the training days.** Use the program's days and the athlete's rules (their own and the program's) and these defaults:
    - The hardest lower-body or full-body strength day goes at least 2 days before a competitive match or tournament, and not the day after a hard or long one (effort 7 or more, or about 2 hours or more).
    - The day before a match: no strength block. Mobility, a short upper-body or core session, or rest. The day of a match: the program's warm-up or a "before you play" session if it has one.
    - The day after a hard match: recovery mobility, upper body, or rest.
-   - Power and jump work goes on fresh days, early in the session, never the day after a hard match.
+   - Power and jump work goes on fresh days, early in the session, never the day after a hard match, and not on a day with hard court or field play unless it's hours apart from it.
+   - If `age` is 40 or over, aim for 48 to 72 hours between jump or heavy lower-body days, as a default the athlete can overrule.
+   - A stressful week at work or home counts like a poor night: a reason to make the hardest day a little lighter, and a good week for a lighter week if one is due.
    - A benchmark ladder (a ladder with `benchmark` in the context) that is ready to step up: put the session that would complete the step-up at least 48 hours before a match and not within 24–48 hours after a hard one. On other days that exercise is still trained as usual.
    - With 2 or fewer training days in a busy week, keep the main lifts and drop accessories rather than squeezing in more sessions.
    - Readiness over the last several days is context: a run of short nights, or HRV below and resting heart rate above the usual range for several days, is a reason to make the first hard day of the week a little lighter. One reading isn't.
@@ -46,10 +52,10 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
 
 ## Notes
 
-- This changes this week only. A change to every future week goes through the build-program skill.
+- This changes this week only. A change to every future week goes through the build-program skill, and a change to the season's blocks through the plan-season skill.
 - Sessions for days 7 to 13 ahead can't be written yet: move the program day with `set_day_routine` now, and adjust the dose when that day is within 6 days.
 - If the user mentions pain, follow the server's safety guidance before placing anything.
 - Health data never changes a session by itself: suggest, and write only after the user agrees.
 - Ask before any change the user didn't request, such as a rest day or moving a hard session.
-- If the program summary says a lighter week is due, or the user says they agreed one, propose it: same exercises and roughly the same weights, about half the sets, accessories and extra jump work out.
+- If a lighter week is due (the season plan has one this week, the program summary says so, or the user says they agreed one), propose it: same exercises and roughly the same weights, about half the sets, accessories and extra jump work out. Once it's written, add it to the season plan as a lighter block with `set_season_plan` (keep every other block as it is), so the next one is counted from it. If it runs into a taper or break that's fine; if the plan refuses it, shorten nothing else and tell the user it wasn't recorded.
 - Don't promise results on court. Explain choices in training terms, like "keeps your legs fresh for Saturday".

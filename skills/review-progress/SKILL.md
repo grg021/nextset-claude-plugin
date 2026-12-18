@@ -14,7 +14,7 @@ There are two modes:
 
 ## Steps
 
-1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events and their load, the athlete's goals, and which items have `doseBy: athlete`. Decide the season mode (see "Season mode") before judging anything.
+1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events and their load, the athlete's goals, which items have `doseBy: athlete`, their `age` and the `season` plan. Decide the season mode (see "Season mode") before judging anything.
 2. **Read the logs.** Call `get_logs` for the period (at most 31 days per call; make more calls for longer periods). Never judge from `get_exercise_stats` alone: it hides ended-early sets, skips (no log; see `skippedSets`), the drop across sets, notes, `effort` and `symptoms`. Use `get_exercise_stats` for bests and the longer trend. When the athlete shares Health, call `get_sleep_and_recovery` to set sleep, resting heart rate and HRV beside the training. Nextset keeps only the last two weeks of Health days, so for a longer review say the earlier weeks have no Health data kept, not that nothing was recorded.
 3. **Pick what to judge.** Give full verdicts for the main lifts and every active ladder, usually 2–4 exercises. Put accessories that are steady into one summary line, unless one has pain, skips or a ready step.
 4. **Judge each one** with the method below and give the verdict with the numbers behind it.
@@ -48,7 +48,14 @@ Pain is logged per body area at Finish, not per exercise. Apply it only to exerc
 
 ## Season mode
 
-Decide it from the events and their load before judging, and say which one you used in a line.
+Take it from the season plan when there is one: the block running now (`season` current, or `within` during a lighter week).
+
+- **Build:** everything can progress as below.
+- **Sharpen:** main lifts can move on by weight rather than reps (fewer sets, heavier, `effort` around 8); power work progresses as below.
+- **Compete:** as "In season" below.
+- **Taper, lighter week or break:** no verdicts that add anything. Report what was done and hold the dose; judge again in the next block.
+
+With no season plan, or no block now, decide it from the events and their load. Say which one you used in a line.
 
 - **In season:** 2 or more matches or tournament days in each of the last 2 weeks, or a tournament in the next 14 days. Main lower-body and back-loaded lifts aim to hold strength: keep the dose (sets, reps and weight), keep `effort` around 7 or below, and don't push them to the top of the rep range. Upper-body and accessory work can still move on. Power and jump work stays a short primer (2 to 3 sets of 3 to 4) and doesn't progress.
 - **Building:** fewer matches than that. Everything can progress as below.
@@ -72,13 +79,14 @@ The athlete can overrule the mode: an athlete who wants to build through a light
 
 A planned lighter week lets fatigue clear without losing strength. Offer one, in its own line after the verdicts, when either is true:
 
-- 4 to 8 weeks of steady building since the last lighter week, a break or a tournament week (check the events and the logs), or
+- 4 to 8 weeks of steady building, counting build and sharpen weeks (4 to 6 if `age` is 40 or over), since the last lighter week, taper or break (`season` lastLighter; without a season plan, check the events and the logs), or
+- session `effort` climbing on routine weights over the last 2 weeks, alongside poor sleep, a hard stretch at work or home, or low mood, or
 - 2 or more main lifts land on Ease off (load) or Adjust (stall) in the same review.
 
 The lighter week keeps the same exercises and roughly the same weights, cuts the sets to about half, and drops accessories and extra jump work. Matches stay as they are. Don't offer it in season when the athlete is already on maintenance doses, or during a gap: they are already training less.
 
 - It counts as one of the 2 changes you can propose, and it replaces the per-lift Ease off (load) and Adjust (stall) changes: those wait until the week after, and are judged again then.
-- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
+- Once the athlete agrees, write it now with `set_today_session` for each training day in the next 6 days, with a `coachNote` such as "Lighter week: half the sets". Never as a program edit. If they have a season plan, add the week to it as a lighter block with `set_season_plan`, keeping every other block, so the next one is counted from it. If it runs into a taper or break that's fine; if the plan refuses it, shorten nothing else and tell the user it wasn't recorded. If the lighter week runs past 6 days ahead, say so and ask the user to mention it when they next plan their week.
 
 ## Writing changes
 
