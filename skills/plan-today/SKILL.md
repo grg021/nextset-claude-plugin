@@ -41,7 +41,7 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
 
 ## Notes
 
-- This changes one date only. For "every leg day" or "from now on", use the build-program skill instead. For a match or trip this week, use the plan-week skill.
+- This changes one date only. For "every leg day" or "from now on", use the build-program skill instead. If the program has no days yet (the empty "Build with your coach" program) and the athlete asks for a workout or a plan, build the program with the build-program skill, so the work repeats each week and progresses (ladders), unless they want just one session. For a match or trip this week, use the plan-week skill.
 - To play a different program day on a date instead of writing a new session, use `set_day_routine` (see the plan-week skill).
 - If the user mentions pain, follow the server's safety guidance before changing anything.
 - Ask before adding a rest day or changing the program when the user didn't ask for that.
