@@ -36,7 +36,7 @@ The user wants one day's workout changed in Nextset. Nextset plays the session e
    - Pick one: the main cue, or the fix that matches what the athlete told you ("knee felt it last time" on a goblet squat: "Push your knees out over your little toes"). Write it in plain words, with no anatomy or muscle terms, pointing at the floor, the bar or an image where you can, and keep it under about 70 characters (shorten a fix if needed).
    - Side order and other logistics go in the `coachNote`. A hold length the set needs can lead the cue ("5 s holds; push the floor away"), and so can a rep range the program's day already shows there ("8–12 reps; elbows to your back pockets").
    - An exercise with `hasGuide: false` gets a guide with cues first, with `update_exercise`.
-10. **Write it once.** Call `set_today_session` with the `date`, the full session, `timeBudgetMinutes` when the user gave a time, and a short `coachNote` saying what changed and why, in plain words.
+10. **Write it once.** Call `set_today_session` with the `date`, the full session, `timeBudgetMinutes` when the user gave a time, and a short `coachNote` saying what changed and why, in plain words. Lead with the reason in one line, since the app shows the first line on the Coach tab as the coach's note for the week. When a match or tournament shaped the session, name it with its day and format: "Lower body light for Saturday's 2 h singles."
 11. **Tell the user** what changed in a line or two, and that it's ready to start in Nextset on that day. Mention anything the result lists in `changes` or `noWeight`.
 
 ## Notes
