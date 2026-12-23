@@ -36,7 +36,7 @@ Go down this list; the first match is the verdict. "Sessions" means sessions of 
 9. **Progress:** earned under "How things move on" below.
 10. Otherwise **Hold**: repeat the same prescription.
 
-**Matches don't change the verdict.** A match in the 2 days after the next session, or one played the day before it, is a reason to lighten lower-body and sport-loaded work for that one session (the plan-today skill), not to hold back a step the athlete earned. The one exception is a benchmark test: see Benchmark ladders. Falling reps the day after a match are sport fatigue: don't count them as a missed target or a stall.
+**Matches don't change the verdict.** A match the day after the next session (unless it's a light one), or a hard one the day before it, is a reason to lighten lower-body and sport-loaded work for that one session (the plan-today skill), not to hold back a step the athlete earned. The one exception is a benchmark test: see Benchmark ladders. Falling reps the day after a match are sport fatigue: don't count them as a missed target or a stall.
 
 If the program doesn't track pain (`trackPain` is false) there are no pain levels: go by notes, skips and abandoned sessions, and treat an area as quiet when nothing in them points to it.
 

@@ -24,9 +24,13 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
    With no season plan, or no block this week, fall back to counting matches: **in season** (treat as compete) is 2 or more matches or tournament days in each of the last 2 weeks, or a tournament in the next 14 days; otherwise **building**. Then offer once to plan their season with the plan-season skill.
    Tell the user which mode you used and why, in one line. They can overrule it. A tournament with priority A that has no taper before it in the plan is worth one line: offer to add one.
 6. **Place the training days.** Use the program's days and the athlete's rules (their own and the program's) and these defaults:
-   - The hardest lower-body or full-body strength day goes at least 2 days before a competitive match or tournament, and not the day after a hard or long one (effort 7 or more, or about 2 hours or more).
-   - The day before a match: no strength block. Mobility, a short upper-body or core session, or rest. The day of a match: the program's warm-up or a "before you play" session if it has one.
-   - The day after a hard match: recovery mobility, upper body, or rest.
+   - The hardest lower-body or full-body strength day goes at least 2 days before a competitive match or tournament, and not the day after a hard or long one (effort 7 or more, about 2 hours or more, or 90 minutes or more in real heat).
+   - Before using the match rules, work out the dates: for a Tuesday match, two days before is Sunday and the day before is Monday. Saturday is 3 days out, so that match changes nothing there.
+   - Near a match, keep the weights, and have every set stop with about 3 good reps left (say so in the `coachNote`): this covers the 2 days before a match and the day after a hard one. If nothing else on that day changes, say it in the chat instead of rewriting the day. If two match rules fall on one day, follow the stricter one.
+   - Two days before a match: the planned sets, no new exercises, and jumps only as a short primer.
+   - The day before a match: no jumps, and lower-body work one set lighter at the same weight (or left out if the athlete prefers); upper body as planned. Before a light match (casual, under 90 minutes, and usually rated 4 or below if rated) leg work keeps its sets, still with no jumps. The day of a match: the program's warm-up or a "before you play" session if it has one.
+   - The day after a hard match: recovery mobility, upper body, or rest. If leg work can't move to another day, one set fewer and no jumps. After hard or long play on 2 or more days in a row, no leg work.
+   - If the athlete can't say how long or hard a match is or was, treat singles tennis and tournaments as hard and casual doubles as light, and say that you assumed it.
    - Power and jump work goes on fresh days, early in the session, never the day after a hard match, and not on a day with hard court or field play unless it's hours apart from it.
    - If `age` is 40 or over, aim for 48 to 72 hours between jump or heavy lower-body days, as a default the athlete can overrule.
    - A stressful week at work or home counts like a poor night: a reason to make the hardest day a little lighter, and a good week for a lighter week if one is due.
@@ -36,7 +40,7 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
 7. **Propose the week, then wait.** Show it day by day, one short line each: the date, what plays (program day, lighter version, mobility, rest) and why when it changes. Ask the user to confirm or adjust. Write no training change yet.
 8. **Write it after the user agrees.**
    - A different program day on a date: `set_day_routine` (up to 13 days ahead).
-   - A lighter or changed session: `set_today_session` (today through 6 days ahead), with a short `coachNote` saying why, such as "Match tomorrow: upper body only". Give its new or technical exercises a teaching `cue` as the plan-today skill's cue check describes. If Health data was a reason for it and the user agreed, set `healthAdjusted`.
+   - A lighter or changed session: `set_today_session` (today through 6 days ahead), with a short `coachNote` saying why, such as "Match tomorrow: one set less on legs, no jumps, stop with 3 good reps left". Give its new or technical exercises a teaching `cue` as the plan-today skill's cue check describes. If Health data was a reason for it and the user agreed, set `healthAdjusted`.
    - A rest day: `set_rest_day`, only when the user asked for one or agreed to it.
    - Leave alone any day that already plays the right thing.
 9. **Read the week back.** Call `get_today` for each changed date and confirm the week in a few short lines. Mention that each day is ready in Nextset, so they can open the app and start without asking.
@@ -44,7 +48,7 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
 ## Quick path: one match or one change
 
 1. Read context (step 1). Record the event with `upsert_events` (step 4): kinds are `match`, `tournament`, `coach_session`, `travel`, `rest` and `other`. Check for an event on that date first so you update it rather than add a duplicate; an event the athlete made in the app can't be changed here. After a match is played, ask how hard it was (0 to 10) and send that effort in its `load`.
-2. Apply the placement rules in step 6 to the days around it only: the day before, the day after, and the hardest day if it now sits less than 2 days before the match. Leave every other day as it is.
+2. Apply the placement rules in step 6 to the days around it only: the two days before (for a Tuesday match, Sunday and Monday), the day after, and the hardest day if it now sits less than 2 days before the match. Leave every other day as it is.
 3. Say what you'd change in a line or two and write it after the user agrees (step 8). A change the user asked for in plain words ("keep Friday light") is their yes for that change.
 4. Read back the changed dates with `get_today`.
 
