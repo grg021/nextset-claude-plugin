@@ -37,7 +37,7 @@ A good coach has a plan for the season, not just the week. This skill sets up th
 - **When a block ends,** or the user asks how it went, review it with the review-progress skill, then check the gates before starting the next one:
   - Still sore the day after training in a way that hurts their sport: extend the build by 2 weeks.
   - Session effort climbing on routine weights, with poor sleep or low mood: put a lighter week in now.
-  - Ready to test a benchmark ladder: test it in the last week of a build, never in a taper or the week before an A event.
+  - An optional norm test on a benchmark ladder: put it in the last week of a build, never in a taper or the week before an A event.
 - **A new A event,** a moved tournament or a cancelled one (the context marks an anchor whose event was cancelled): re-plan from today, keeping past blocks.
 - **A lighter week the user agreed in another chat** (review-progress or plan-week): add it to the plan as a lighter block so it stays on record.
 - **No plan, or no block today:** the other skills fall back to counting matches (in season or building). Offer to make a season plan once, not every chat.
