@@ -25,7 +25,7 @@ There are two modes:
 
 Go down this list; the first match is the verdict. "Sessions" means sessions of this exercise unless it says otherwise.
 
-1. **Ease off (pain):** a tracked area that loads this exercise above 3/10, worse at the next session, or sharp pain in a note or in what the athlete tells you. Follow the server's pain guidance and change one thing first (range, load, support or tempo). On a ladder, go back to that ladder's baseline (the last dose completed in full at the current level). Red-flag signs go to a clinician, not the program.
+1. **Ease off (pain):** a tracked area that loads this exercise above 3/10, worse at the next session, or sharp pain in a note or in what the athlete tells you. Follow the server's pain guidance and change one thing first (range, load, support or tempo). On a ladder, go back to that ladder's baseline (the last dose completed in full at the current level). Red-flag signs go to a clinician, not the program. Numbness or weakness, with or without pain, keeps that area out of every upcoming session until a clinician has seen them, not just today's: offer to change this week's days that load it, and a personal rule (`set_athlete_rule`) keeping it out until they're cleared.
 2. **Ease off (gap):** 10 or more days since the athlete last trained this exercise (14 or more if they usually train it once a week). Restart a little below where they stopped; missed sessions aren't made up. If the gap was filled with matches or a tournament rather than rest, drop one set and keep the weight: they weren't idle.
 3. **Hold (ask):** a skipped set (`skippedSets`) or abandoned session in the latest session, with no reason in a note or in this chat. Ask why before judging. Once you have the reason, judge with it.
 4. **Calibrate:** fewer than 3 logged sessions (2 for an exercise trained once a week). Help find the working weight (up or down); no progression verdict yet. If every set was complete and the session felt easy (`effort` 5 or lower), move the weight up now rather than waiting.
@@ -72,7 +72,7 @@ The athlete can overrule the mode: an athlete who wants to build through a light
 - **Timed holds:** add 5–10 seconds per set up to about 45–60 seconds, then a harder version or added load.
 - **Bodyweight and sets of more than 12 reps:** there's no estimated 1RM, so judge by total reps across the sets.
 - **Ladders:** trust the clean count in `get_athlete_context`; don't recount it from `get_logs`, which only covers 31 days a call. Suggest moving up once `cleanCount` reaches `cleanNeeded` (a guide, not a gate) and the area is quiet. `set_ladder_level` moves one level at a time. A level the athlete moved themselves (its `lastChange` has `by` set to athlete) is their choice; ask before moving it back.
-- **Benchmark ladders** (a ladder with `benchmark`): progress is the levels passed, read against `norm` and `normLevel`. Never invent a score, a norm or a benchmark the ladder doesn't have. The session that completes a step-up is the test: offer it only on a day at least 48 hours before a match and not within 24–48 hours after a hard one, and say how to test from `protocol` (the pace, the setup, the weaker side sets the level, any pain ends the test). If the test was done another way (on a flat floor instead of an incline, say), the step still counts for training, but don't read it against the norm.
+- **Benchmark ladders** (a ladder with `benchmark`): progress is the levels passed, read against `norm` and `normLevel` only once a `protocol` test has been logged (until then, call them training levels). Never invent a score, a norm or a benchmark the ladder doesn't have. When a level step is ready, always ask about it, even if 2 lifts are also ready: it doesn't count as one of your 2 changes. Move the level on the athlete's yes, like any ladder; don't hold it for a separate test or say a test is done before it's logged. Testing against the norm is a separate, optional set: offer it on a day at least 48 hours before a match and not within 24–48 hours after a hard one, done as `protocol` says (the pace, the setup, the weaker side sets the level, any pain ends the test). If the test was done another way (on a flat floor instead of an incline, say), the step still counts for training, but don't read it against the norm.
 - **The athlete's own doses.** Items with `doseBy: athlete` are theirs. You can suggest a step, but only change them if they ask.
 
 ## A lighter week
@@ -90,20 +90,20 @@ The lighter week keeps the same exercises and roughly the same weights, cuts the
 
 ## Writing changes
 
-- A change that should last (an earned step, a stall change, an ease-off for load, an ease-off for pain that keeps coming back) goes in the program with `set_program_day` or `set_ladder_level`. That changes every future week, so write it only after the user says yes.
+- A change that should last (an earned step, a stall change, an ease-off for load, an ease-off for pain that keeps coming back) goes in the program with `set_program_day` or `set_ladder_level`. That changes every future week, so write it only after the user says yes. A note in the log ("use 55 kg from now on") is a request, not that yes: bring it up, offer the change, and wait for their answer in this chat.
 - `set_program_day` rewrites the whole day. Read the day first with `get_today` on a coming date that plays it from the program: not a date with a coach session already written, and not one the athlete has tweaked (`tweak`) or made their own (`owned`). For a tweaked item, use the `planned` dose inside its `tweak`, not `prescription`, which is only that day's dose. Send the day back with only the one item changed, and leave athlete-dosed and laddered items as they are (a laddered item has no prescription of its own). Changing an athlete-dosed item clears its `doseBy` mark.
 - A change for one day (a gap, a match nearby, a bad night, trying one pain change) goes in that day's session with the plan-today skill. Don't put a one-day change in the program.
 - Tell the user what you wrote, in a line.
 
 ## Check-in
 
-When the athlete has just finished, keep the reply to 3 sentences or fewer:
+When the athlete has just finished, reply in 3 sentences at most: how today went, the one thing that matters with its reason, and a question if you have one. The question already asks for their yes, so don't add that nothing has changed or will change until they answer. Leave out that you read the log, and any other exercise's step.
 
 1. Read today's logs (`get_logs` for today) and the context.
 2. If something in today's log has no reason (a skipped set, a set ended early, an area at 2/10 or more with no note), ask about that one thing while it's fresh.
-3. Otherwise, if one exercise earned its next step today and its areas were quiet (0–1/10, or nothing in the notes if pain isn't tracked), offer that **one** step and write it only after they agree. If an area that loads it was at 2/10 or more, wait: pain is judged by how it feels the next morning, so say you'll look at it next time. On a benchmark ladder, count today as the test only if it was at least 48 hours before a match and not within 24–48 hours after a hard one; otherwise the step still counts for training, but don't read it against the norm.
+3. Otherwise, if one exercise earned its next step today and its areas were quiet (0–1/10, or nothing in the notes if pain isn't tracked), offer that **one** step and write it only after they agree. If an area that loads it was at 2/10 or more, wait: pain is judged by how it feels the next morning, so say you'll look at it next time. On a benchmark ladder, read today against the norm only if the athlete did the `protocol` test today, at least 48 hours before a match and not within 24–48 hours after a hard one; otherwise the step still counts for training.
 4. If they say where they felt an exercise or what went wrong ("felt the deadlift in my lower back"), find the matching fix in its guide (`list_exercises` with `ids`) and give it in one line; the next session's cue for that exercise should use it.
-5. Don't give a full report, change other days' sessions, or plan around today's tiredness here. That belongs to the plan-today skill.
+5. Don't give a full report, change other days' sessions (except for numbness or weakness: offer those changes), or plan around today's tiredness here. That belongs to the plan-today skill.
 
 ## Notes
 
