@@ -12,6 +12,10 @@ There are two modes:
 - **Review** (default): a period, usually the last 14 days, or one exercise.
 - **Check-in**: the athlete just finished a workout. Follow "Check-in" at the end instead of the full review.
 
+**If Nextset isn't connected.** If you have no Nextset tools, or a call says the user has to sign in, don't stop there, and don't write a plan as if it were saved. Tell them in two lines how to connect: in Claude, open Customize, then Connectors, choose Nextset, connect it and sign in. They can create their account on that screen and don't need the app first. Ask them to tell you when it's done, and ask this skill's questions in the same message so no time is lost. Then carry on with what they asked for. If they'd rather not connect, help in the chat and say that nothing was saved in Nextset.
+
+**If the context has `appSetup`,** the user hasn't opened the app yet. Do what it says and carry on: plan with them now, and the app has it when they sign in.
+
 ## Steps
 
 1. **Read context first.** Call `get_athlete_context` for the program, rules, ladders and their clean counts, events and their load, the athlete's goals, which items have `doseBy: athlete`, their `age` and the `season` plan. Decide the season mode (see "Season mode") before judging anything.

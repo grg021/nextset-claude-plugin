@@ -7,6 +7,10 @@ description: Plan the user's Nextset training season in blocks of weeks around t
 
 A good coach has a plan for the season, not just the week. This skill sets up the athlete's season plan in Nextset: blocks of a few weeks, each with one job, aimed at the events that matter to them. Every other skill reads it, so plan-week, plan-today and review-progress dose each day by the block it falls in. The plan is a draft: it moves with the athlete's life and how training is going.
 
+**If Nextset isn't connected.** If you have no Nextset tools, or a call says the user has to sign in, don't stop there, and don't write a plan as if it were saved. Tell them in two lines how to connect: in Claude, open Customize, then Connectors, choose Nextset, connect it and sign in. They can create their account on that screen and don't need the app first. Ask them to tell you when it's done, and ask this skill's questions in the same message so no time is lost. Then carry on with what they asked for. If they'd rather not connect, help in the chat and say that nothing was saved in Nextset.
+
+**If the context has `appSetup`,** the user hasn't opened the app yet. Do what it says and carry on: plan with them now, and the app has it when they sign in.
+
 ## Steps
 
 1. **Read context first.** Call `get_athlete_context` for the profile and goals, `age`, the events and their priority, the current `season` (if any), the program, the last 14 days of training and readiness. If the user has a calendar connected in Claude, look ahead for tournaments, league seasons, trips and busy stretches at work.

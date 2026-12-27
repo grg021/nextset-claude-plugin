@@ -9,6 +9,10 @@ A good coach plans the week before it starts. One short chat here sets up every 
 
 For one event or one change ("match on Saturday, keep Friday light", "move Thursday's workout", "add a rest day Sunday"), take the quick path at the end instead of planning the whole week.
 
+**If Nextset isn't connected.** If you have no Nextset tools, or a call says the user has to sign in, don't stop there, and don't write a plan as if it were saved. Tell them in two lines how to connect: in Claude, open Customize, then Connectors, choose Nextset, connect it and sign in. They can create their account on that screen and don't need the app first. Ask them to tell you when it's done, and ask this skill's questions in the same message so no time is lost. Then carry on with what they asked for. If they'd rather not connect, help in the chat and say that nothing was saved in Nextset.
+
+**If the context has `appSetup`,** the user hasn't opened the app yet. Do what it says and carry on: plan with them now, and the app has it when they sign in.
+
 ## Steps
 
 1. **Read context first.** Call `get_athlete_context` for the program, its summary and weekly schedule, rules, events and their load, ladders, the last 14 days of training, readiness, the athlete's goals (profile goals and program goals), their `age`, and the `season` plan: the block running this week, the next one and any A event coming up.
