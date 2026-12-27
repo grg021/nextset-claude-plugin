@@ -29,7 +29,7 @@ You can also type `/season` to plan your season, `/week` to plan your week, `/to
 
 ## What's inside
 
-- **Nextset connector:** connects Claude to your Nextset account. Sign in with your Nextset account the first time you connect it.
+- **Nextset connector:** connects Claude to your Nextset account. The first time, connect it in Claude under Customize, then Connectors, and sign in or create your account there.
 - **Skills:** plan-season, plan-week, plan-today, review-progress and build-program, which tell Claude which Nextset tools to use for each kind of ask.
 - **Commands:** `/season`, `/week`, `/today`, `/review` and `/checkin`.
 
@@ -39,7 +39,7 @@ Nextset plays each session exactly as written and never edits your plan on its o
 
 ## What you need
 
-A Nextset account and the Nextset app on your phone.
+A Nextset account, which you can create when you connect. You can plan with Claude straight away; to play your workouts and log your sets, sign in to the Nextset app on your phone with the same account.
 
 ## Data
 
