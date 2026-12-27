@@ -11,7 +11,7 @@ For one event or one change ("match on Saturday, keep Friday light", "move Thurs
 
 **If Nextset isn't connected.** If you have no Nextset tools, or a call says the user has to sign in, don't stop there, and don't write a plan as if it were saved. Tell them in two lines how to connect: in Claude, open Customize, then Connectors, choose Nextset, connect it and sign in. If it isn't listed in the phone app, do this once on the Claude website. In Claude Code, run /mcp, choose nextset and sign in. They can create their account on that screen and don't need the app first. Ask them to tell you when it's done, and ask this skill's questions in the same message so no time is lost. Then carry on with what they asked for. If they'd rather not connect, help in the chat and say that nothing was saved in Nextset.
 
-**If the context has `appSetup`,** no phone has signed in to this account yet. Follow what it says: ask whether they already use the Nextset app before you write anything. If they're new, plan with them now, and the app has it when they sign in.
+**If the context has `appSetup`,** no phone has signed in to this account yet. Follow what it says: ask whether they already use the Nextset app before you write anything. If they're new, keep your first message short: beyond what it lists, ask only which days they can train and what matches they have this week. Leave the rest until the week is saved. The app has it when they sign in.
 
 ## Steps
 
