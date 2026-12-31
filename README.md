@@ -39,7 +39,7 @@ Nextset plays each session exactly as written and never edits your plan on its o
 
 ## What you need
 
-A Nextset account, which you can create when you connect. You can plan with Claude straight away; to play your workouts and log your sets, sign in to the Nextset app on your phone with the same account.
+A Nextset account, which you can create when you connect. You can plan with Claude straight away; to play your workouts and log your sets, sign in to the Nextset app on your phone with the same account. On Android, get it from [Google Play](https://play.google.com/store/apps/details?id=com.greghermo.nextset). On iPhone it's in invite-only beta: ask for an invite at [gonextset.com](https://www.gonextset.com).
 
 ## Data
 
